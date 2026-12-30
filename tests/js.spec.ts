@@ -124,4 +124,17 @@ test.describe.parallel("@js api Testing", () => {
     expect(responseBody.length).toBe(10);
     expect(responseBody[1].address.city).toBe("Wisokyburgh");
   });
+  test("GET api response for photos endpoint", async ({ request }) => {
+    const response = await request.get(`${jsUrl}/photos`, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const responseBody = JSON.parse(await response.text());
+    expect(response.status()).toBe(200);
+    expect(responseBody.length).toBe(5000);
+    expect(responseBody[75].albumId).toBe(2);
+    expect(responseBody[75].id).toBe(76);
+    expect(responseBody[75].title).toBe("magni nulla et dolores");
+  });
 });
